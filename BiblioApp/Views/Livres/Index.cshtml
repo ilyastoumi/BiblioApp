@@ -1,0 +1,29 @@
+﻿@model IEnumerable<BiblioApp.Models.Livre>
+@{
+    ViewData["Title"] = "Livres";
+}
+<h1>Catalogue des Livres</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Auteur</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var livre in Model)
+        {
+            <tr>
+                <td>@livre.Titre</td>
+                <td>@livre.Auteur</td>
+                <td>
+                    <a asp-controller="Livres" asp-action="Details" asp-route-id="@livre.Id" class="btn btn-primary btn-sm">
+                        Voir les détails
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

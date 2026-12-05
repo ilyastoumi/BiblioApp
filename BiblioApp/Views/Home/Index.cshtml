@@ -1,0 +1,32 @@
+﻿
+@model IReadOnlyList<BiblioApp.Models.Livre>
+
+@{
+    ViewData["Title"] = "Catalogue de livres";
+}
+
+<div>
+    <h1>Bienvenue sur BiblioApp</h1>
+    <p>Nombre total de livres : <strong>@Model.Count</strong></p>
+    <p>Livres disponibles : <strong>@Model.Count(livre => livre.EstDisponible)</strong></p>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Titre</th>
+                <th>Auteur</th>
+                <th>Genre</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var livre in Model)
+            {
+                <tr>
+                    <td>@livre.Titre</td>
+                    <td>@livre.Auteur</td>
+                    <td>@livre.Genre</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
